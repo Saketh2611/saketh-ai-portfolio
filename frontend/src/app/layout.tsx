@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Inter, IBM_Plex_Mono } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
+import { RobotAssistant } from "@/components/RobotAssistant";
 import "./globals.css";
 
 const bebas = Bebas_Neue({
@@ -28,11 +29,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Saketh Vaddiparthi — AI Engineer",
   description:
-    "AI Engineer building RAG pipelines, LLM agents, and production backend systems. Ask the chatbot below — it actually knows his work.",
+    "AI Engineer building RAG pipelines, LLM agents, and production backend systems. Chat with an AI assistant that knows his work.",
   openGraph: {
     title: "Saketh Vaddiparthi — AI Engineer",
     description:
-      "AI Engineer building RAG pipelines, LLM agents, and production backend systems. Ask the chatbot below — it actually knows his work.",
+      "AI Engineer building RAG pipelines, LLM agents, and production backend systems. Chat with an AI assistant that knows his work.",
     url: SITE_URL,
     siteName: "Saketh Vaddiparthi",
     type: "website",
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Saketh Vaddiparthi — AI Engineer",
     description:
-      "AI Engineer building RAG pipelines, LLM agents, and production backend systems. Ask the chatbot below — it actually knows his work.",
+      "AI Engineer building RAG pipelines, LLM agents, and production backend systems. Chat with an AI assistant that knows his work.",
     images: [`${SITE_URL}/opengraph-image`],
   },
   verification: {
@@ -57,7 +58,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${bebas.variable} ${inter.variable} ${plexMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <RobotAssistant />
+      </body>
     </html>
   );
 }

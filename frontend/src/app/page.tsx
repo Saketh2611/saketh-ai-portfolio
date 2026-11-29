@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { IdentityStrip } from "@/components/IdentityStrip";
-import { ChatWidget } from "@/components/ChatWidget";
 import { ProjectGrid } from "@/components/ProjectGrid";
 import { ExperienceGrid } from "@/components/ExperienceGrid";
 import { SectionEyebrow } from "@/components/SectionEyebrow";
@@ -126,14 +125,6 @@ export default function HomePage() {
       </section>
 
       <main className="mx-auto max-w-6xl px-6">
-        <section id="chat" className="py-16">
-          <SectionEyebrow>Ask AI</SectionEyebrow>
-          <p className="mb-6 max-w-xl text-sm text-paper-muted">
-            Grounded in real projects and experience — ask anything about the work.
-          </p>
-          <ChatWidget />
-        </section>
-
         <section id="experience" className="py-8 pb-20">
           <SectionEyebrow>Experience</SectionEyebrow>
           <ExperienceGrid experiences={experiences} />
