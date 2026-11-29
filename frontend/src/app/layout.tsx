@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Inter, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { SITE_URL } from "@/lib/site";
 import { RobotAssistant } from "@/components/RobotAssistant";
 import "./globals.css";
 
-const bebas = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
+const bebas = localFont({
+  src: "./fonts/bebas-neue-latin.woff2",
   variable: "--font-bebas",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 800",
   variable: "--font-inter",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-regular-latin.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-mono-medium-latin.woff2", weight: "500" },
+  ],
   variable: "--font-plex-mono",
   display: "swap",
 });
